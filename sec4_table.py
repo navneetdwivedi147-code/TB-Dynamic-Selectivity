@@ -1,0 +1,49 @@
+from reportlab.platypus import Paragraph, Spacer, Table, TableStyle
+from reportlab.lib import colors
+
+def build_table2(styles):
+    cell = styles["Normal"]
+    hdr = ["Compound", "PDB / HetID", "Structure check (RCSB / RDKit)",
+           "Reported potency and citation", "Audit status"]
+    rows = [
+        ["PT70", "2X23 / TCU", "Verified (SMILES, formula, InChIKey)",
+         "K<sub>1</sub> = 22 pM; t<sub>R</sub> = 24 min; IC<sub>50</sub> = 5.3 nM (10 nM InhA) and 50.3 nM (100 nM InhA); K<sub>i</sub><sup>app</sup> = 7.8 nM [1]",
+         "K<sub>1</sub>, t<sub>R</sub> and K<sub>i</sub><sup>app</sup> verified from Table 1 and abstract [1]; IC<sub>50</sub> values verified from Results text [1]"],
+        ["NITD-916", "4R9S / 3KY", "Verified (SMILES, formula, InChIKey)",
+         "Whole-cell MIC<sub>50</sub> = 50 nM; enzyme IC<sub>50</sub> = 570 nM [2]",
+         "Reported in [2]; full-text Table 3 check pending"],
+        ["GSK693 (5JFO: GSK625)", "5JFO / 6KA (GSK625)", "Verified (6KA SMILES, formula, InChIKey)",
+         "Nominal IC<sub>50</sub> proxy = 100 nM* (for GSK693) [3]",
+         "Structure verified; GSK693 IC<sub>50</sub> pending Table 1 check in [3]"],
+        ["GEQ (Genz-10850)", "1P44 / GEQ", "Verified (SMILES, formula, InChIKey)",
+         "Nominal IC<sub>50</sub> proxy = 160 nM* [4]",
+         "Structure verified; IC<sub>50</sub> pending Table 1 check in [4]"],
+        ["Pyrrolidine-1", "4TZK / 641", "Verified (SMILES, formula, InChIKey)",
+         "Nominal IC<sub>50</sub> proxy = 390 nM* [5]",
+         "Structure verified; IC<sub>50</sub> pending Table 1 check in [5]"],
+        ["Triclosan", "1P45 / TCL", "Verified (SMILES, formula, InChIKey)",
+         "Uncompetitive K<sub>i</sub>' = 0.22 ± 0.02 µM (vs NADH) and 0.21 ± 0.01 µM (vs trans-2-dodecenoyl-CoA) [6]; nominal IC<sub>50</sub> proxy* (value pending Table 1 check in [4])",
+         "K<sub>i</sub>' reported in abstract [6]; IC<sub>50</sub> pending Table 1 check in [4]"],
+    ]
+    data = [[Paragraph(h, cell) for h in hdr]] + [[Paragraph(c, cell) for c in r] for r in rows]
+    t = Table(data, colWidths=[72, 66, 110, 150, 120], repeatRows=1)
+    t.setStyle(TableStyle([
+        ("GRID", (0,0), (-1,-1), 0.5, colors.HexColor("#94A3B8")),
+        ("BACKGROUND", (0,0), (-1,0), colors.HexColor("#E2E8F0")),
+        ("VALIGN", (0,0), (-1,-1), "TOP"),
+        ("PADDING", (0,0), (-1,-1), 4),
+    ]))
+    note = Paragraph("Nominal IC<sub>50</sub> proxy values for GSK693, GEQ, Pyrrolidine-1 and Triclosan were used solely as ordering proxies in the benchmark and have not been verified against full-text assay tables in [3&#8211;6]. PT70 values are taken from Table 1 and Results text of [1]. K<sub>i</sub>, residence time and K<sub>i</sub>' values are otherwise taken from abstracts as cited.", cell)
+    return [Paragraph("<b>Table 2. Reference M. tuberculosis InhA inhibitors: structure check and literature potency provenance</b>", styles["Heading3"]),
+            t, Spacer(1, 4), note, Spacer(1, 8)]
+
+def build_refs(styles):
+    import os
+    out = [Paragraph("<b>References</b>", styles["Heading3"])]
+    if os.path.exists("references_final.txt"):
+        for line in open("references_final.txt", encoding="utf-8"):
+            line = line.strip()
+            if line:
+                out.append(Paragraph(line, styles["Normal"]))
+                out.append(Spacer(1, 3))
+    return out

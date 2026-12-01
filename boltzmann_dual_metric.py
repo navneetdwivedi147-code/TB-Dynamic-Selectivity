@@ -1,3 +1,4 @@
+# ILLUSTRATIVE ARITHMETIC CHECK: the 5 states below are hand-written example numbers, not simulation output.
 import numpy as np
 
 RT = 0.001987204 * 310.0  # 0.616 kcal/mol at 310 K

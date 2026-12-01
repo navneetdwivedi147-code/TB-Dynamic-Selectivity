@@ -5,6 +5,16 @@ R = 0.001987204
 T = 310.0
 RT = R * T  # 0.616033 kcal/mol
 
+# NOTE: v1.0 formulation (max floor 0.004, no epsilon, no w-weights). Not the v3.0 S_dynamic.
+def S_dynamic_v3(dE_t, dE_o, f_t, f_o, sasa_t, vp_t, sasa_o, vp_o, w1=1.0, w2=1.0, w3=1.5, eps=0.001, E_cut=0.0):
+    # v3.0: no max floor; epsilon regularization; affinity gate on target interaction energy
+    if dE_t > E_cut:
+        return 1e6  # fails affinity gate: ranked worst (matches v4.0 report)
+    term1 = w1 * (dE_t - dE_o)
+    term2 = -w2 * RT * np.log((f_t + eps) / (f_o + eps))
+    term3 = -w3 * RT * ((sasa_t / vp_t) - (sasa_o / vp_o))
+    return term1 + term2 + term3
+
 def compute_ddg_dynamic(dg_t, dg_o, f_t, f_o, sasa_t, vp_t, sasa_o, vp_o):
     f_t = max(f_t, 0.004)
     f_o = max(f_o, 0.004)

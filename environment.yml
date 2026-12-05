@@ -1,9 +1,14 @@
-name: md
+name: tb-core
 channels:
   - conda-forge
 dependencies:
-  - openbabel
-  - parmed
-  - ambertools
-  - gromacs
-prefix: /home/navneet/miniforge3/envs/md
+  - python>=3.12
+  - rdkit>=2026.09
+  - numpy>=2.5
+  - scipy>=1.18
+  - scikit-learn>=1.9
+  - biopython>=1.88
+  - freesasa>=2.2
+  - matplotlib>=3.11
+  - pillow>=13.0
+  - reportlab>=5.1

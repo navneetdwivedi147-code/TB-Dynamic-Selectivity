@@ -1,0 +1,11 @@
+name: tb-md
+channels:
+  - conda-forge
+dependencies:
+  - openbabel>=3.2
+  - parmed>=4.3
+  - ambertools>=26.0
+  - gromacs>=2026.3
+  - pip
+  - pip:
+      - acpype

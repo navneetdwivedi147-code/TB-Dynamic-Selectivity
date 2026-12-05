@@ -120,10 +120,10 @@ Run everything from the repository root.
 
 ```bash
 conda env create -f environment.yml
-conda activate md
+conda activate tb-core
 ```
 
-`environment.yml` is being completed. Until it lists them, install the packages used by the scripts manually: RDKit, freesasa, reportlab, scikit-learn, biopython, matplotlib, numpy, scipy.
+`environment.yml` creates `tb-core` (report, benchmark, and weight-check scripts; no docking or MD tools). Docking preparation and MD need `environment-md.yml` (`tb-md`). AutoDock Vina 1.2.7 is not provided by either file and must be installed separately; check with `vina --version`.
 
 **2. Rebuild the report from committed inputs (no docking needed)**
 

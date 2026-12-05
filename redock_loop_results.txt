@@ -1,0 +1,6 @@
+4R9S (3KY) | vina1=-8.481 | heavy=23 | size=(np.float64(17.9), np.float64(12.3), np.float64(16.0)) | RMSD=8.08 A
+5JFO (6KA) | vina1=-8.746 | heavy=28 | size=(np.float64(16.8), np.float64(14.5), np.float64(13.9)) | RMSD=8.59 A
+4OIM (JUS) | vina1=-10.61 | heavy=22 | size=(np.float64(14.4), np.float64(19.3), np.float64(15.1)) | RMSD=0.65 A
+1P45 NO DOCKED POSE
+2NSD (4PI) | vina1=-10.34 | heavy=22 | size=(np.float64(13.2), np.float64(20.3), np.float64(14.9)) | RMSD=9.46 A
+1P44 (GEQ) | vina1=-11.1 | heavy=30 | size=(np.float64(19.6), np.float64(13.7), np.float64(16.5)) | RMSD=2.32 A

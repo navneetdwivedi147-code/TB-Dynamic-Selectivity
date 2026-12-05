@@ -1,0 +1,9 @@
+name: md
+channels:
+  - conda-forge
+dependencies:
+  - openbabel
+  - parmed
+  - ambertools
+  - gromacs
+prefix: /home/navneet/miniforge3/envs/md

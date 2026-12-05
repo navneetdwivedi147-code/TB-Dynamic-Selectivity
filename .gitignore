@@ -80,3 +80,24 @@ newact/
 structured33/
 pilot4OIM/
 *.acpype/
+
+# scratch / intermediate MD and docking files (not report sources)
+t[0-9]*_*.in
+t[0-9]*_*.out
+*.mol2
+*.frcmod
+tmp_*.pdb
+x641_only.pdb
+tcu_A.pdb
+vina_conf.txt
+sec3b_block.txt
+structured33_scores*.txt
+*.pdb
+
+# intermediate MD setup scripts and old v3 reports (not current report sources)
+run_*.sh
+build.sh
+results/FINAL_V3_MASTER_REPORT.txt
+results/MEDICINE_20_BENCHMARK_REPORT.txt
+results/PROOF_REPORT.txt
+ic50_literature_values_UNVERIFIED.csv

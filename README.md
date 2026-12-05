@@ -87,7 +87,7 @@ Pose reproduction is validated for 3 of 7 verified ligands. Docking poses are us
 - The benchmark is small (31 actives). Decoys are property-matched, not experimentally confirmed inactives.
 - Human off-target selectivity has not been computed.
 - No MD production run has been performed. The MD pilot in `scripts/md/` is incomplete, and no MD result is reported.
-- Table 2 values for four reference compounds are still pending full-text verification.
+- Table 2 values for five reference compounds (NITD-916, GSK693, GEQ, Pyrrolidine-1, Triclosan) are still pending full-text verification.
 
 ## Superseded results (history only)
 
@@ -120,10 +120,10 @@ Run everything from the repository root.
 
 ```bash
 conda env create -f environment.yml
-conda activate <environment name listed in environment.yml>
+conda activate md
 ```
 
-Check that `environment.yml` includes RDKit, freesasa, reportlab, scikit-learn, biopython, and matplotlib. If a package is missing, install it from `requirements.txt`.
+`environment.yml` is being completed. Until it lists them, install the packages used by the scripts manually: RDKit, freesasa, reportlab, scikit-learn, biopython, matplotlib, numpy, scipy.
 
 **2. Rebuild the report from committed inputs (no docking needed)**
 
@@ -144,11 +144,11 @@ This reads the committed input arrays `eps_inputs.npy` and `eps_labels.npy`.
 **4. Docking and scoring (needs inputs that are not committed)**
 
 `.gitignore` excludes PDB files, PDBQT files, SDF files, logs, and Vina outputs. To regenerate them:
-- Download the structure from RCSB (for example `https://files.rcsb.org/download/4TZK.pdb`). Remove water, NAD, and ligand HETATM records, and keep chain A. Prepare `inha_receptor.pdbqt` with Open Babel (`obabel -xr -h`).
+- Download the structure from RCSB (for example `https://files.rcsb.org/download/4TZK.pdb`). The receptor preparation behind `inha_receptor.pdbqt` (chain A, NAD and ligand removed, hydrogens added, converted to PDBQT) is **not yet documented as a script in this repository**, so this step cannot yet be reproduced exactly.
 - Build ligands from SMILES or the RCSB InChI with RDKit (ETKDG and MMFF), then convert them to PDBQT.
 - Dock with AutoDock Vina 1.2.7 on the common receptor: center (8.79, 32.47, 60.41), box size 20 Å, exhaustiveness 32, 9 modes.
 - Read the 9 mode energies from each log with `grep -a "^   [0-9] " log`. Some logs contain binary characters, so `-a` is needed.
-- `eeh_score.py` shows the full path for one ligand, from docking outputs in `structured33/` to the S score.
+- `eeh_score.py` reads existing EEH docking outputs in `structured33/` and computes the ensemble and S. It does not run docking.
 
 **5. MD pilot (not complete)**
 

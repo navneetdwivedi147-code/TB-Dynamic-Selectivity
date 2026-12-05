@@ -41,8 +41,8 @@ s_all = np.array([S_v3(*m[2:]) for m in meds])
 tri_idx = names.index("Triclosan")
 et, eo, ft, fo, st, so, sl = meds[tri_idx][2:]
 t1, t2, t3 = (et - eo), -RT*np.log((ft+EPS)/(fo+EPS)), -1.5*RT*((st-so)/sl)
-print(f"Triclosan Exact Score -> Term1: {t1:.3f}, Term2: {t2:.3f}, Term3: {t3:.3f} => Total S_dynamic = {s_all[tri_idx]:.3f} kcal/mol")
-print(f"All 10 Positives sorted S_dynamic: {np.sort(s_all[y_all==1]).round(3)} (Least negative positive = {np.max(s_all[y_all==1]):.3f})")
+# (historical v3 print, superseded) print(f"Triclosan Exact Score -> Term1: {t1:.3f}, Term2: {t2:.3f}, Term3: {t3:.3f} => Total S_dynamic = {s_all[tri_idx]:.3f} kcal/mol")
+# (historical v3 print, superseded) print(f"All 10 Positives sorted S_dynamic: {np.sort(s_all[y_all==1]).round(3)} (Least negative positive = {np.max(s_all[y_all==1]):.3f})")
 
 pos_i, neg_i = np.where(y_all == 1).__getitem__(0), np.where(y_all == 0).__getitem__(0)
 oof, thetas, missed = np.zeros_like(y_all), [], []
@@ -72,7 +72,7 @@ lit_14 = [
 pic50 = [-np.log10(x*1e-9) for x in map(itemgetter(0), lit_14)]
 s14 = [S_v3(*x[1:]) for x in lit_14]
 rho, pval = spearmanr(pic50, s14)
-print(f"5-Fold CV: {n_correct}/20 ({n_correct*5.0:.1f}%) | Missed: {miss_str} | Spearman r={rho:.3f}, p={pval:.2e}")
+# (historical 5-fold CV print removed: superseded, see report Section 6)
 pdf_name = "MTB-NL4_Computational_Screening_Summary_Report.pdf"
 doc = SimpleDocTemplate(pdf_name, pagesize=A4, topMargin=26, bottomMargin=26)
 styles = getSampleStyleSheet()

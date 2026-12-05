@@ -1,0 +1,9 @@
+rdkit
+numpy
+scipy
+scikit-learn
+reportlab
+freesasa
+biopython
+matplotlib
+pillow

@@ -25,8 +25,8 @@ def build_table2(styles):
          "Nominal IC<sub>50</sub> proxy = 390 nM* [5]",
          "Structure verified; IC<sub>50</sub> pending Table 1 check in [5]"],
         ["Triclosan", "1P45 / TCL", "Verified (SMILES, formula, InChIKey)",
-         "Uncompetitive K<sub>i</sub>' = 0.22 ± 0.02 µM (vs NADH) and 0.21 ± 0.01 µM (vs trans-2-dodecenoyl-CoA) [6]; nominal IC<sub>50</sub> proxy* (value pending Table 1 check in [4])",
-         "K<sub>i</sub>' reported in abstract [6]; IC<sub>50</sub> pending Table 1 check in [4]"],
+         "K<sub>i</sub> = 8.5 &#181;M (Kuo 2003, main text; Dixon plot, uncompetitive assumed) [4]; K<sub>i</sub>&#8242; = 0.22 &#177; 0.02 &#181;M vs NADH and 0.21 &#177; 0.01 &#181;M vs DD-CoA (abstract) [6]; InhA IC<sub>50</sub> not given in text of [4]",
+         "The two K values differ about 40-fold for InhA; cause not resolved (substrate, co-substrate concentration and analysis differ); to be checked against Methods of [4] and [6]"],
     ]
     data = [[Paragraph(h, cell) for h in hdr]] + [[Paragraph(c, cell) for c in r] for r in rows]
     t = Table(data, colWidths=[72, 66, 110, 150, 120], repeatRows=1)
@@ -36,7 +36,7 @@ def build_table2(styles):
         ("VALIGN", (0,0), (-1,-1), "TOP"),
         ("PADDING", (0,0), (-1,-1), 4),
     ]))
-    note = Paragraph("Nominal IC<sub>50</sub> proxy values for GEQ, Pyrrolidine-1 and Triclosan were used solely as ordering proxies in the benchmark and have not been verified against full-text assay tables in [4&#8211;6]. PT70 values are taken from Table 1 and Results text of [1]. NITD-916 from Table 3 of [2]. GSK693 and GSK625 from Table 3 and Table 1 of [3]. Other K<sub>i</sub>, residence time and K<sub>i</sub>&#8242; values are taken from abstracts as cited.", cell)
+    note = Paragraph("Nominal IC<sub>50</sub> proxy values for GEQ and Pyrrolidine-1 are ordering proxies only, not verified against full-text assay tables in [4&#8211;5]. PT70 values are taken from Table 1 and Results text of [1]. NITD-916 from Table 3 of [2]. GSK693 and GSK625 from Table 3 and Table 1 of [3]. Triclosan K<sub>i</sub> values are from [4] and [6] as stated in its row. IC<sub>50</sub> values are not used in the co-crystal benchmark of this report.", cell)
     return [Paragraph("<b>Table 2. Reference M. tuberculosis InhA inhibitors: structure check and literature potency provenance</b>", styles["Heading3"]),
             t, Spacer(1, 4), note, Spacer(1, 8)]
 

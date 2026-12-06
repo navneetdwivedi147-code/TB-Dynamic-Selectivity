@@ -101,3 +101,30 @@ results/FINAL_V3_MASTER_REPORT.txt
 results/MEDICINE_20_BENCHMARK_REPORT.txt
 results/PROOF_REPORT.txt
 ic50_literature_values_UNVERIFIED.csv
+
+# third-party or regenerable source data (not redistributed; see README "Third-party data")
+decoys_final.ism
+chembl_inha.json
+chembl_targets.json
+inha_uniprot.fasta
+pmc_luckner.xml
+data/
+archive/results_old/
+
+# third-party or regenerable source data (not redistributed; see README "Third-party data")
+decoys_final.ism
+chembl_inha.json
+chembl_targets.json
+inha_uniprot.fasta
+pmc_luckner.xml
+data/
+archive/results_old/
+
+# third-party or regenerable source data (not redistributed; see README "Third-party data")
+decoys_final.ism
+chembl_inha.json
+chembl_targets.json
+inha_uniprot.fasta
+pmc_luckner.xml
+data/
+archive/results_old/

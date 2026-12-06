@@ -128,3 +128,7 @@ inha_uniprot.fasta
 pmc_luckner.xml
 data/
 archive/results_old/
+
+# scratch SMILES files
+nl4.smi
+nl4_check.smi

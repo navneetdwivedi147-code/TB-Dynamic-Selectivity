@@ -21,9 +21,9 @@ def build_table2(styles):
         ["GEQ (Genz-10850)", "1P44 / GEQ", "Verified (SMILES, formula, InChIKey)",
          "InhA IC<sub>50</sub> = 0.16 &#181;M (Results text of [4]) and 0.15 &#181;M (Methods text of [4]); no &#177; reported",
          "Both values from running text of [4]; Table II (structure graphic) not checked"],
-        ["Pyrrolidine-1", "4TZK / 641", "Verified (SMILES, formula, InChIKey)",
-         "Nominal IC<sub>50</sub> proxy = 390 nM* [5]",
-         "Structure verified; IC<sub>50</sub> pending Table 1 check in [5]"],
+        ["Pyrrolidine-1 (641 = (3S)-enantiomer)", "4TZK / 641", "Verified (SMILES, formula, InChIKey)",
+         "InhA IC<sub>50</sub> = 0.20 &#181;M for the (3S)-enantiomer (Table 6 of [5]); racemate d11 = 0.39 &#177; 0.01 &#181;M (Table 1 of [5]); other enantiomer d11a = 8.16 &#181;M (Table 6 of [5])",
+         "From paper text of [5]; no &#177; reported for the enantiomer values; assay: 20 nM InhA, 500 &#181;M OCoA, 250 &#181;M NADH, 30 mM PIPES pH 6.8 with 0.1% BSA, 1% DMSO, about 23 &#176;C, A340 over 10 min, 4-parameter fit; not the same assay as [2] or [3]"],
         ["Triclosan", "1P45 / TCL", "Verified (SMILES, formula, InChIKey)",
          "K<sub>i</sub> = 8.5 &#181;M (Kuo 2003, main text; Dixon plot, uncompetitive assumed) [4]; K<sub>i</sub>&#8242; = 0.22 &#177; 0.02 &#181;M vs NADH and 0.21 &#177; 0.01 &#181;M vs DD-CoA (abstract) [6]; InhA IC<sub>50</sub> not given in text of [4]",
          "The two K values differ about 40-fold for InhA. Assay or kinetic-model difference suspected, not independently verified; to be checked against Methods of [4] and [6]"],
@@ -36,7 +36,7 @@ def build_table2(styles):
         ("VALIGN", (0,0), (-1,-1), "TOP"),
         ("PADDING", (0,0), (-1,-1), 4),
     ]))
-    note = Paragraph("Nominal IC<sub>50</sub> proxy value for Pyrrolidine-1 is an ordering proxy only, not verified against full-text assay tables in [5]. GEQ IC<sub>50</sub> values are from the running text of [4] (Results and Methods), not from its Table II. PT70 values are taken from Table 1 and Results text of [1]. NITD-916 from Table 3 of [2]. GSK693 and GSK625 from Table 3 and Table 1 of [3]. Triclosan K<sub>i</sub> values are from [4] and [6] as stated in its row. IC<sub>50</sub> values are not used in the co-crystal benchmark of this report.", cell)
+    note = Paragraph("No nominal IC<sub>50</sub> proxy values remain in Table 2. GEQ values are from the running text of [4] (Results and Methods), not its Table II. Pyrrolidine-1 values are from Table 1 and Table 6 text of [5]; the (3S)-enantiomer (0.20 &#181;M) matches the 641 crystal ligand. PT70 values are from Table 1 and Results text of [1]. NITD-916 from Table 3 of [2]. GSK693 and GSK625 from Table 3 and Table 1 of [3]. Triclosan K<sub>i</sub> values are from [4] and [6] as stated in its row. IC<sub>50</sub> values from different papers use different enzyme concentrations and substrates, so they are not directly comparable, and they are not used in the co-crystal benchmark of this report.", cell)
     return [Paragraph("<b>Table 2. Reference M. tuberculosis InhA inhibitors: structure check and literature potency provenance</b>", styles["Heading3"]),
             t, Spacer(1, 4), note, Spacer(1, 8)]
 

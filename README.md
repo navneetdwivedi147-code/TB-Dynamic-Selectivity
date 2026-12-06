@@ -100,8 +100,9 @@ These are kept for transparency and are not current evidence:
 - The 25-active benchmark (Vina AUC 0.858, S AUC 0.822). Its decoy index was not verified against ZINC IDs.
 - Graph-only atom-mapping RMSD values from `redock_rmsd.py`. These are wrong for symmetric and ring atoms; use `redock_rmsd_calc.py`.
 - The hard 3.5 Å contact cutoff (replaced by the smooth weight).
-- The five-analogue set and its hand-entered numbers in `lead_optimization_engine.py`.
+- The five-analogue set and its hand-entered numbers (`archive/src_old/lead_optimization_engine.py`).
 - The Rebek packing and v3 residence-time proxy estimates.
+- The v1–v3 proxy benchmark block of the report script (`archive/v3_proxy_block.txt`).
 
 Copies of the older scripts and reports are in `archive/`.
 

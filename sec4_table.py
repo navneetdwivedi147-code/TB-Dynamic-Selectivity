@@ -21,9 +21,9 @@ def build_table2(styles):
         ["GEQ (Genz-10850)", "1P44 / GEQ", "Verified (SMILES, formula, InChIKey)",
          "InhA IC<sub>50</sub> = 0.16 &#181;M (Results text of [4]) and 0.15 &#181;M (Methods text of [4]); no &#177; reported",
          "Both values from running text of [4]; Table II (structure graphic) not checked"],
-        ["Pyrrolidine-1 (641 = (3S)-enantiomer)", "4TZK / 641", "(3S) InChIKey matches RCSB 641 (RDKit check); scripts SMILES has no stereo",
-         "InhA IC<sub>50</sub> = 0.20 &#181;M for the (3S)-enantiomer (Table 6 of [5]); racemate d11 = 0.39 &#177; 0.01 &#181;M (Table 1 of [5]); other enantiomer d11a = 8.16 &#181;M (Table 6 of [5])",
-         "From paper text of [5]; no &#177; reported for the enantiomer values; assay: 20 nM InhA, 500 &#181;M OCoA, 250 &#181;M NADH, 30 mM PIPES pH 6.8 with 0.1% BSA, 1% DMSO, about 23 &#176;C, A340 over 10 min, 4-parameter fit; not the same assay as [2] or [3]"],
+        ["Pyrrolidine-1 (641; (3S) by RCSB)", "4TZK / 641", "(3S) InChIKey matches RCSB 641 (RDKit check); scripts SMILES has no stereo",
+         "Racemate d11 = 0.39 &#177; 0.01 &#181;M (Table 1 of [5]). Table 6 gives 0.20 and 8.16 &#181;M for the two enantiomers; neither is yet assigned to 641 (see note)",
+         "Enantiomer-to-value link unresolved: the Table 6 text pasted from [5] has SMILES that RDKit assigns opposite to its labels; check the Table 6 caption and the crystal-enantiomer statement before linking 641 to a value"],
         ["Triclosan", "1P45 / TCL", "Verified (SMILES, formula, InChIKey)",
          "K<sub>i</sub> = 8.5 &#181;M (Kuo 2003, main text; Dixon plot, uncompetitive assumed) [4]; K<sub>i</sub>&#8242; = 0.22 &#177; 0.02 &#181;M vs NADH and 0.21 &#177; 0.01 &#181;M vs DD-CoA (abstract) [6]; InhA IC<sub>50</sub> not given in text of [4]",
          "The two K values differ about 40-fold for InhA. Assay or kinetic-model difference suspected, not independently verified; to be checked against Methods of [4] and [6]"],
@@ -36,7 +36,7 @@ def build_table2(styles):
         ("VALIGN", (0,0), (-1,-1), "TOP"),
         ("PADDING", (0,0), (-1,-1), 4),
     ]))
-    note = Paragraph("No nominal IC<sub>50</sub> proxy values remain in Table 2. GEQ values are from the running text of [4] (Results and Methods), not its Table II. Pyrrolidine-1 values are from Table 1 and Table 6 text of [5]; 641 is the (3S) enantiomer by RCSB name and by InChIKey (RDKit check); the (3S) IC50 of 0.20 &#181;M is from the paper text. PT70 values are from Table 1 and Results text of [1]. NITD-916 from Table 3 of [2]. GSK693 and GSK625 from Table 3 and Table 1 of [3]. Triclosan K<sub>i</sub> values are from [4] and [6] as stated in its row. IC<sub>50</sub> values from different papers use different enzyme concentrations and substrates, so they are not directly comparable, and they are not used in the co-crystal benchmark of this report.", cell)
+    note = Paragraph("No nominal IC<sub>50</sub> proxy values remain in Table 2. GEQ values are from the running text of [4] (Results and Methods), not its Table II. Pyrrolidine-1 values are from Table 1 and Table 6 text of [5]; 641 is (3S) by RCSB InChIKey (RDKit check). Which paper enantiomer label is (3S) is not verified, so the 0.20 &#181;M and 8.16 &#181;M values are not yet assigned to 641. PT70 values are from Table 1 and Results text of [1]. NITD-916 from Table 3 of [2]. GSK693 and GSK625 from Table 3 and Table 1 of [3]. Triclosan K<sub>i</sub> values are from [4] and [6] as stated in its row. IC<sub>50</sub> values from different papers use different enzyme concentrations and substrates, so they are not directly comparable, and they are not used in the co-crystal benchmark of this report.", cell)
     return [Paragraph("<b>Table 2. Reference M. tuberculosis InhA inhibitors: structure check and literature potency provenance</b>", styles["Heading3"]),
             t, Spacer(1, 4), note, Spacer(1, 8)]
 

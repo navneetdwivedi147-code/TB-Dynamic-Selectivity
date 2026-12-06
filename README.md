@@ -78,7 +78,7 @@ Pose reproduction is validated for 3 of 7 verified ligands. Docking poses are us
 
 **Analogues (computational proposals only)**: four MTB-NL4 variants, A (+F on pyridine), B (+OH on the anilide ring), C (+CF₃ on pyridine), and D (+NH₂ on pyridine), with RDKit properties (Crippen cLogP 4.3–5.7). None is yet in the 2.5–3.8 cLogP range. None has been docked, synthesized, or tested.
 
-**Reference compounds (report Table 2)**: PT70 values come from the full text of Luckner et al. 2010 (K₁ = 22 pM; residence time 24 min; IC₅₀ = 5.3 nM at 10 nM InhA and 50.3 nM at 100 nM InhA; Kᵢ^app = 7.8 nM). NITD-916 IC50 (570 ± 40 nM) is verified from Table 3 of Manjunatha et al. 2015. GSK693 IC50 (7 nM) is verified from Table 3 and GSK625 IC50 (2 nM) from Table 1 of Martínez-Hoyos et al. 2016; GSK693 has no structure in this work. Triclosan K_i values (8.5 µM, Kuo et al. 2003; 0.22 µM, Parikh et al. 2000) come from the paper texts and differ about 40-fold; this is unresolved. GEQ IC50 (0.16 µM Results text; 0.15 µM Methods text) of Kuo et al. 2003 is taken from the text; its Table II graphic was not checked. Pyrrolidine-1 IC50 (0.20 µM for the (3S)-enantiomer, Table 6; 0.39 µM racemate, Table 1; He et al. 2006) is taken from the paper text.
+**Reference compounds (report Table 2)**: PT70 values come from the full text of Luckner et al. 2010 (K₁ = 22 pM; residence time 24 min; IC₅₀ = 5.3 nM at 10 nM InhA and 50.3 nM at 100 nM InhA; Kᵢ^app = 7.8 nM). NITD-916 IC50 (570 ± 40 nM) is verified from Table 3 of Manjunatha et al. 2015. GSK693 IC50 (7 nM) is verified from Table 3 and GSK625 IC50 (2 nM) from Table 1 of Martínez-Hoyos et al. 2016; GSK693 has no structure in this work. Triclosan K_i values (8.5 µM, Kuo et al. 2003; 0.22 µM, Parikh et al. 2000) come from the paper texts and differ about 40-fold; this is unresolved. GEQ IC50 (0.16 µM Results text; 0.15 µM Methods text) of Kuo et al. 2003 is taken from the text; its Table II graphic was not checked. Pyrrolidine-1 (641) racemate IC50 is 0.39 µM (Table 1, He et al. 2006). The two Table 6 enantiomer values (0.20 µM and 8.16 µM) are not yet assigned to 641, because the paper's enantiomer labels could not be checked.
 
 ## Known limitations
 
@@ -91,7 +91,7 @@ Pose reproduction is validated for 3 of 7 verified ligands. Docking poses are us
 - Human off-target selectivity has not been computed.
 - No MD production run has been performed. The MD pilot in `scripts/md/` is incomplete (the protein `pdb2gmx` step fails on the current setup), no GPU is available, and no MD result is reported.
 - The receptor preparation script for `inha_receptor.pdbqt` is not in the repository, so docking results cannot be regenerated from the repository alone.
-- Table 2 GEQ values come from the paper text, not its Table II graphic; Pyrrolidine-1 values come from the paper text (Table 1 and Table 6), with the (3S)-enantiomer matching 641; the Triclosan K_i discrepancy is unresolved.
+- Table 2 GEQ values come from the paper text, not its Table II graphic; Pyrrolidine-1 values come from the paper text (Table 1 and Table 6), 641 is (3S) by RCSB InChIKey, but the enantiomer-to-value link is unresolved; the Triclosan K_i discrepancy is unresolved.
 
 ## Superseded results (history only)
 

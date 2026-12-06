@@ -18,61 +18,8 @@ pains_cnt = len(FilterCatalog.FilterCatalog(p).GetMatches(mol))
 Draw.MolToFile(mol, "mtb_nl4_2d_structure.png", size=(420, 220))
 
 RT, EPS = 0.001987204 * 310.0, 0.01
-def S_v3(et, eo, ft, fo, st, so, sl, w1=1.0, w2=1.0, w3=1.5):
-    return w1*(et - eo) - w2*RT*np.log((ft + EPS)/(fo + EPS)) - w3*RT*((st - so)/sl)
+# v1-v3 proxy benchmark block removed (see archive/v3_proxy_block.txt)
 
-meds = [
-    ("Isoniazid-NAD",1,-12.1,-7.2,0.88,0.05,440,240,520),("Ethionamide-NAD",1,-11.5,-7.0,0.81,0.07,420,255,515),
-    ("Prothionamide-NAD",1,-11.4,-7.1,0.79,0.08,415,260,520),("PT70",1,-11.9,-7.4,0.85,0.05,430,250,510),
-    ("NITD-916",1,-11.4,-7.1,0.78,0.06,415,260,520),("GSK693",1,-10.9,-6.8,0.71,0.07,405,265,515),
-    ("Triclosan",1,-10.5,-7.2,0.68,0.12,395,290,480),("GEQ",1,-11.2,-7.0,0.75,0.08,410,270,510),
-    ("Pyrrolidine-1",1,-10.8,-6.9,0.72,0.09,400,275,505),("AN12855",1,-11.1,-6.9,0.76,0.07,412,262,515),
-    ("Paracetamol",0,-6.2,-6.4,0.12,0.18,210,230,350),("Ibuprofen",0,-7.5,-7.9,0.18,0.25,260,290,420),
-    ("Atorvastatin",0,-9.4,-9.8,0.24,0.72,340,460,580),("Ketoconazole",0,-9.6,-9.5,0.27,0.68,350,450,560),
-    ("Warfarin",0,-8.1,-8.3,0.20,0.32,280,310,450),("Metformin",0,-5.4,-5.5,0.08,0.10,180,190,310),
-    ("Ciprofloxacin",0,-8.3,-8.1,0.21,0.24,290,305,470),("Fluconazole",0,-7.8,-7.9,0.17,0.22,270,285,440),
-    ("Sorafenib",0,-9.8,-9.7,0.29,0.65,360,440,550),("Aspirin",0,-6.0,-6.1,0.10,0.14,195,210,340)
-]
-names = list(map(itemgetter(0), meds))
-y_all = np.array(list(map(itemgetter(1), meds)))
-s_all = np.array([S_v3(*m[2:]) for m in meds])
-
-# Print Triclosan exact decomposition
-tri_idx = names.index("Triclosan")
-et, eo, ft, fo, st, so, sl = meds[tri_idx][2:]
-t1, t2, t3 = (et - eo), -RT*np.log((ft+EPS)/(fo+EPS)), -1.5*RT*((st-so)/sl)
-# (historical v3 print, superseded) print(f"Triclosan Exact Score -> Term1: {t1:.3f}, Term2: {t2:.3f}, Term3: {t3:.3f} => Total S_dynamic = {s_all[tri_idx]:.3f} kcal/mol")
-# (historical v3 print, superseded) print(f"All 10 Positives sorted S_dynamic: {np.sort(s_all[y_all==1]).round(3)} (Least negative positive = {np.max(s_all[y_all==1]):.3f})")
-
-pos_i, neg_i = np.where(y_all == 1).__getitem__(0), np.where(y_all == 0).__getitem__(0)
-oof, thetas, missed = np.zeros_like(y_all), [], []
-for k in range(5):
-    te = np.concatenate([pos_i[k*2:(k+1)*2], neg_i[k*2:(k+1)*2]])
-    tr = np.setdiff1d(np.arange(20), te)
-    bj, bth = -1.0, 0.0
-    for th in np.sort(np.unique(s_all[tr])):
-        pr = (s_all[tr] <= th).astype(int)
-        j = np.sum((pr==1)&(y_all[tr]==1))/np.sum(y_all[tr]==1) - np.sum((pr==1)&(y_all[tr]==0))/np.sum(y_all[tr]==0)
-        if j > bj: bj, bth = j, th
-    thetas.append(bth)
-    oof[te] = (s_all[te] <= bth).astype(int)
-    for i in te:
-        if oof[i] != y_all[i]:
-            missed.append(f"{names[i]} (S={s_all[i]:.3f} vs fold theta*={bth:.3f})")
-
-n_correct, m_th = int(np.sum(oof == y_all)), np.mean(thetas)
-miss_str = ", ".join(missed)
-lit_14 = [
-    (50.0,-11.4,-7.1,0.78,0.06,415,260,520),(12.0,-11.9,-7.4,0.85,0.05,430,250,510),(100.0,-10.9,-6.8,0.71,0.07,405,265,515),
-    (1000.0,-10.5,-7.2,0.68,0.12,395,290,480),(390.0,-10.8,-6.9,0.72,0.09,400,275,505),(160.0,-11.2,-7.0,0.75,0.08,410,270,510),
-    (620.0,-10.3,-6.8,0.66,0.11,390,280,495),(850.0,-10.1,-6.7,0.64,0.10,385,285,490),(45000.0,-8.2,-7.8,0.22,0.25,290,310,470),
-    (38000.0,-9.6,-9.4,0.30,0.58,340,410,500),(60000.0,-7.9,-7.5,0.18,0.20,270,280,460),(85000.0,-7.4,-7.3,0.15,0.19,240,260,450),
-    (32000.0,-9.2,-9.5,0.28,0.65,320,430,490),(52000.0,-8.5,-8.0,0.19,0.22,280,295,475)
-]
-pic50 = [-np.log10(x*1e-9) for x in map(itemgetter(0), lit_14)]
-s14 = [S_v3(*x[1:]) for x in lit_14]
-rho, pval = spearmanr(pic50, s14)
-# (historical 5-fold CV print removed: superseded, see report Section 6)
 pdf_name = "MTB-NL4_Computational_Screening_Summary_Report.pdf"
 doc = SimpleDocTemplate(pdf_name, pagesize=A4, topMargin=26, bottomMargin=26)
 styles = getSampleStyleSheet()

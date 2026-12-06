@@ -179,7 +179,8 @@ To regenerate docking inputs:
 This repository tracks code and derived inputs only. These sources are not redistributed here:
 
 - Decoy SMILES files tracked here (`decoys_matched.smi`, `decoys_filtered.smi`, `decoys_30.smi`) are subsets of the DUD-E InhA decoy set and carry ZINC IDs, checked against the pool. The full pool `decoys_final.ism` is not tracked (SHA-256 `5945aa6509478af30c21e2df33e353cba071e0ed09776c41177c1e54d68ca82e`). The report uses only the 60 decoys in `decoys_matched.smi`. Check the DUD-E and ZINC terms before reusing these files.
-- RCSB PDB structures (for example 4TZK), UniProt P9WGR1, and the ChEMBL records used for earlier benchmark sets. Obtain them from the providers; their terms apply.
+- RCSB PDB structures (for example 4TZK) and UniProt P9WGR1. Obtain them from the providers; their terms apply.
+- ChEMBL-derived files `new_actives.smi` and `new_actives_scores.txt` (20 compounds with ChEMBL IDs). They are not part of the current 31-active benchmark. ChEMBL data is licensed CC BY-SA 3.0 Unported (confirm at https://www.ebi.ac.uk/chembl/). The ChEMBL release used at download is not recorded in the repository. Derived files therefore carry ShareAlike; code and report text remain MIT. Cite Zdrazil B et al., Nucleic Acids Research (2024), and the ChEMBL release used.
 - Table 2 literature values are cited from the papers and are not reproduced here.
 
 ## License

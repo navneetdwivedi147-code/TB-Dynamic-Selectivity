@@ -21,7 +21,7 @@ def build_table2(styles):
         ["GEQ (Genz-10850)", "1P44 / GEQ", "Verified (SMILES, formula, InChIKey)",
          "InhA IC<sub>50</sub> = 0.16 &#181;M (Results text of [4]) and 0.15 &#181;M (Methods text of [4]); no &#177; reported",
          "Both values from running text of [4]; Table II (structure graphic) not checked"],
-        ["Pyrrolidine-1 (641 = (3S)-enantiomer)", "4TZK / 641", "Verified (SMILES, formula, InChIKey)",
+        ["Pyrrolidine-1 (641 = (3S)-enantiomer)", "4TZK / 641", "Formula and InChIKey verified; SMILES in scripts has no stereo",
          "InhA IC<sub>50</sub> = 0.20 &#181;M for the (3S)-enantiomer (Table 6 of [5]); racemate d11 = 0.39 &#177; 0.01 &#181;M (Table 1 of [5]); other enantiomer d11a = 8.16 &#181;M (Table 6 of [5])",
          "From paper text of [5]; no &#177; reported for the enantiomer values; assay: 20 nM InhA, 500 &#181;M OCoA, 250 &#181;M NADH, 30 mM PIPES pH 6.8 with 0.1% BSA, 1% DMSO, about 23 &#176;C, A340 over 10 min, 4-parameter fit; not the same assay as [2] or [3]"],
         ["Triclosan", "1P45 / TCL", "Verified (SMILES, formula, InChIKey)",

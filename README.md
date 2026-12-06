@@ -78,7 +78,7 @@ Pose reproduction is validated for 3 of 7 verified ligands. Docking poses are us
 
 **Analogues (computational proposals only)**: four MTB-NL4 variants, A (+F on pyridine), B (+OH on the anilide ring), C (+CF₃ on pyridine), and D (+NH₂ on pyridine), with RDKit properties (Crippen cLogP 4.3–5.7). None is yet in the 2.5–3.8 cLogP range. None has been docked, synthesized, or tested.
 
-**Reference compounds (report Table 2)**: PT70 values come from the full text of Luckner et al. 2010 (K₁ = 22 pM; residence time 24 min; IC₅₀ = 5.3 nM at 10 nM InhA and 50.3 nM at 100 nM InhA; Kᵢ^app = 7.8 nM). NITD-916 IC50 (570 ± 40 nM) is verified from Table 3 of Manjunatha et al. 2015. Values for the other four reference compounds (GSK693, GEQ, Pyrrolidine-1, Triclosan) are still pending full-text verification.
+**Reference compounds (report Table 2)**: PT70 values come from the full text of Luckner et al. 2010 (K₁ = 22 pM; residence time 24 min; IC₅₀ = 5.3 nM at 10 nM InhA and 50.3 nM at 100 nM InhA; Kᵢ^app = 7.8 nM). NITD-916 IC50 (570 ± 40 nM) is verified from Table 3 of Manjunatha et al. 2015. GSK693 IC50 (7 nM) is verified from Table 3 and GSK625 IC50 (2 nM) from Table 1 of Martínez-Hoyos et al. 2016; GSK693 has no structure in this work. Values for the other three reference compounds (GEQ, Pyrrolidine-1, Triclosan) are still pending full-text verification.
 
 ## Known limitations
 
@@ -90,7 +90,7 @@ Pose reproduction is validated for 3 of 7 verified ligands. Docking poses are us
 - The benchmark is small (31 actives). Decoys are property-matched, not experimentally confirmed inactives.
 - Human off-target selectivity has not been computed.
 - No MD production run has been performed. The MD pilot in `scripts/md/` is incomplete, and no MD result is reported.
-- Table 2 values for four reference compounds (GSK693, GEQ, Pyrrolidine-1, Triclosan) are still pending full-text verification.
+- Table 2 values for three reference compounds (GEQ, Pyrrolidine-1, Triclosan) are still pending full-text verification.
 
 ## Superseded results (history only)
 
